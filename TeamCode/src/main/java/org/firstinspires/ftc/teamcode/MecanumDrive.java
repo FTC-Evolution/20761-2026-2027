@@ -52,6 +52,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
  *
  */
 @TeleOp(name = "Mecanum Drive", group = "TeleOp")
+
 public class MecanumDrive extends OpMode {
     // This declares the four motors needed
 
@@ -61,6 +62,9 @@ public class MecanumDrive extends OpMode {
     DcMotor BackLeftMotor;
     DcMotor BackRightMotor;
     Intake intake = new Intake();
+    Shooter shooter = new Shooter();
+    Servo servo = new Servo();
+
 
     // This declares the IMU needed to get the current direction the robot is facing
     IMU imu;
@@ -68,6 +72,8 @@ public class MecanumDrive extends OpMode {
     @Override
     public void init() {
         intake.init(this);
+        shooter.init(this);
+        servo.init(this);
         FrontLeftMotor = hardwareMap.get(DcMotor.class, "FrontLeftMotor");
         FrontRightMotor = hardwareMap.get(DcMotor.class, "FrontRightMotor");
         BackLeftMotor = hardwareMap.get(DcMotor.class, "BackLeftMotor");
@@ -110,6 +116,10 @@ public class MecanumDrive extends OpMode {
         telemetry.addData("runtime", runtime.toString());
         // eat is from intake.java (eats ball)
         intake.eat();
+        // shoot if x pressed
+        shooter.shoot();
+        // ramp
+        servo.ramp();
         // If you press the A button, then you reset the Yaw to be zero from the way
         // the robot is currently pointing
         if (gamepad1.a) {
