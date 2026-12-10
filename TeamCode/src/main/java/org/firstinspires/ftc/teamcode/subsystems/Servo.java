@@ -1,14 +1,12 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.subsystems;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
-import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-import com.qualcomm.robotcore.hardware.HardwareMap;
 
 public class Servo {
     OpMode opMode;
     private com.qualcomm.robotcore.hardware.Servo servoPos;
     private com.qualcomm.robotcore.hardware.Servo servoPos2;
     private boolean toggle;
-    void init(OpMode opMode) {
+    public void init(OpMode opMode) {
         this.opMode = opMode;
         servoPos = opMode.hardwareMap.get(com.qualcomm.robotcore.hardware.Servo.class, "servo_pos");
         servoPos2 = opMode.hardwareMap.get(com.qualcomm.robotcore.hardware.Servo.class, "servo_pos2");
